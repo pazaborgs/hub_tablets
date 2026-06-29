@@ -19,17 +19,6 @@ const CSV_URL =
 
 const RELOAD_INTERVAL_MS = 5000;
 
-/** Paleta de fundos para o ícone quando não há favicon */
-const PALETTES = [
-  { bg: '#dbeafe', emoji: '📖' },
-  { bg: '#dcfce7', emoji: '✏️'  },
-  { bg: '#fef9c3', emoji: '🎯' },
-  { bg: '#fce7f3', emoji: '🌟' },
-  { bg: '#ede9fe', emoji: '🎨' },
-  { bg: '#ffedd5', emoji: '🔬' },
-  { bg: '#d1fae5', emoji: '🎵' },
-  { bg: '#e0f2fe', emoji: '🌍' },
-];
 
 /* ── Utilitários ── */
 
@@ -47,6 +36,7 @@ const PALETTES = [
  *
  * Retorna a URL original se não for do Drive/Docs.
  */
+
 function normalizeDriveUrl(url) {
   // drive.google.com/file/d/<ID>/…
   const fileMatch = url.match(
@@ -132,43 +122,32 @@ function renderBanner(url) {
 
 /**
  * Cria o HTML de um card.
- * Tenta carregar o favicon; se falhar (onerror), exibe emoji de fallback.
  */
-function buildCard(name, rawUrl, index) {
-  const url      = normalizeDriveUrl(rawUrl);
-  const palette  = PALETTES[index % PALETTES.length];
-  const fav      = faviconUrl(rawUrl); // usa a URL original para extrair hostname
-  const cardId   = `card-${index}`;
 
-  // Se não conseguimos montar um favicon URL, vai direto pro emoji
+function buildCard(name, rawUrl) {
+  const url = normalizeDriveUrl(rawUrl);
+  const fav = faviconUrl(rawUrl);
+
   const iconHtml = fav
     ? `<img
-         id="fav-${cardId}"
          class="card-favicon"
          src="${fav}"
          alt=""
          loading="lazy"
-         onerror="handleFaviconError('${cardId}')"
-       />
-       <span id="emoji-${cardId}" class="card-emoji hidden">${palette.emoji}</span>`
-    : `<span class="card-emoji">${palette.emoji}</span>`;
+         onerror="this.style.display='none'; this.parentElement.classList.add('no-favicon');"
+       />`
+    : '';
 
   return `
-    <a class="link-card" id="${cardId}" href="${url}" target="_blank" rel="noopener">
-      <div class="card-icon-wrap" style="background:${palette.bg}">
+    <a class="link-card" href="${url}" target="_blank" rel="noopener">
+      <div class="card-icon-wrap">
         ${iconHtml}
       </div>
       <span class="card-name">${escapeHtml(name)}</span>
     </a>`;
 }
 
-/** Chamado inline quando o <img> do favicon falha. */
-window.handleFaviconError = function(cardId) {
-  const img   = document.getElementById(`fav-${cardId}`);
-  const emoji = document.getElementById(`emoji-${cardId}`);
-  if (img)   img.classList.add('hidden');
-  if (emoji) emoji.classList.remove('hidden');
-};
+
 
 function escapeHtml(str) {
   return str
@@ -209,7 +188,7 @@ async function fetchAndRender() {
     }
 
     grid.innerHTML = links
-      .map((r, i) => buildCard(stripQuotes(r[0]), stripQuotes(r[1]), i))
+      .map(r => buildCard(stripQuotes(r[0]), stripQuotes(r[1])))
       .join('');
 
   } catch (err) {
