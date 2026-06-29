@@ -1,0 +1,160 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f0f4ff;
+  min-height: 100vh;
+  padding: 20px 16px 40px;
+}
+
+.container { max-width: 720px; margin: 0 auto; }
+
+/* ── HEADER ── */
+.hub-header {
+  background: #1e40af;
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hub-logo {
+  width: 54px; height: 54px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; flex-shrink: 0;
+}
+.hub-title { font-size: 22px; font-weight: 900; color: white; }
+.hub-sub {
+  font-size: 13px; color: rgba(255,255,255,0.75);
+  font-weight: 700; margin-top: 3px;
+  display: flex; align-items: center; gap: 6px;
+}
+.pulse-dot {
+  width: 8px; height: 8px;
+  background: #4ade80; border-radius: 50%;
+  animation: blink 2.5s ease-in-out infinite;
+}
+
+/* ── BANNER ── */
+.live-banner {
+  display: none;
+  background: #fffbeb;
+  border: 2.5px solid #f59e0b;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  animation: pop 0.3s ease;
+}
+.live-banner.show { display: block; }
+
+@keyframes pop {
+  from { transform: scale(0.97); opacity: 0.6; }
+  to   { transform: scale(1);    opacity: 1;   }
+}
+
+.live-label {
+  font-size: 12px; font-weight: 900; color: #92400e;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 7px;
+  margin-bottom: 12px;
+}
+.live-dot {
+  width: 9px; height: 9px;
+  background: #ef4444; border-radius: 50%;
+  animation: blink 1.1s ease-in-out infinite;
+}
+.live-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #ef4444; color: white;
+  border-radius: 12px; padding: 18px 20px;
+  text-decoration: none; font-weight: 900; font-size: 18px;
+  transition: background 0.2s, transform 0.15s;
+}
+.live-btn:active { transform: scale(0.97); }
+
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.link-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px 14px 18px;
+  text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  border: 1.5px solid #e5e7eb;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  cursor: pointer;
+}
+.link-card:active { transform: scale(0.96); }
+
+/* Favicon wrapper */
+.card-icon-wrap {
+  width: 58px; height: 58px;
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Favicon <img> inside the wrapper */
+.card-favicon {
+  width: 32px; height: 32px;
+  object-fit: contain;
+  /* hide broken images gracefully – the ::after fallback fills in */
+}
+.card-favicon.hidden { display: none; }
+
+/* Emoji fallback shown when favicon fails */
+.card-emoji {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.card-name {
+  font-size: 13px; font-weight: 800; color: #1e293b;
+  text-align: center; line-height: 1.35;
+  /* clamp to 3 lines so grid stays tidy */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── STATES ── */
+.state-msg {
+  grid-column: 1 / -1; text-align: center;
+  padding: 40px 16px;
+  font-size: 15px; font-weight: 700; color: #6b7280;
+}
+.state-msg.error {
+  color: #ef4444;
+  background: #fef2f2;
+  border-radius: 12px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ── RESPONSIVE ── */
+@media (min-width: 480px) {
+  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .link-card  { padding: 26px 16px 20px; }
+  .card-icon-wrap { width: 64px; height: 64px; }
+  .card-favicon   { width: 36px; height: 36px; }
+  .card-emoji     { font-size: 34px; }
+  .card-name      { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot, .live-dot { animation: none; }
+  .live-banner { animation: none; }
+}
